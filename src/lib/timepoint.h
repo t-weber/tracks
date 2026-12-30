@@ -293,8 +293,11 @@ template<class t_real = double, class t_int = int>
 std::string get_pace_str(t_real min)
 requires std::floating_point<t_real> && std::integral<t_int>
 {
-	t_int secs = std::round(std::fmod(min*60., 60.));
-	t_int mins = std::floor(min);
+	//t_int secs = std::round(std::fmod(min*60., 60.));
+	//t_int mins = std::floor(min);
+	t_int secs = std::round(min * 60.);
+	t_int mins = secs / 60;
+	secs = secs % 60;
 
 	std::ostringstream ostr;
 

@@ -837,9 +837,17 @@ bool TracksWnd::SaveFile(const QString& filename) const
  */
 bool TracksWnd::LoadFile(const QString& filename)
 {
-	if(!m_trackdb.Load(filename.toStdString()))
+	try
 	{
-		SetStatusMessage(QString("Error loading file \"%1\".").arg(filename));
+		if(!m_trackdb.Load(filename.toStdString()))
+		{
+			SetStatusMessage(QString("Error loading file \"%1\".").arg(filename));
+			return false;
+		}
+	}
+	catch(const std::exception& ex)
+	{
+		SetStatusMessage(QString("Error loading file \"%1\": %2.").arg(filename).arg(ex.what()));
 		return false;
 	}
 
@@ -865,9 +873,17 @@ bool TracksWnd::ImportFiles(const QStringList& filenames)
 		track.SetAscentEpsilon(g_asc_eps);
 		track.SetSmoothRadius(g_smooth_rad);
 
-		if(!track.Import(filename.toStdString(), g_assume_dt))
+		try
 		{
-			SetStatusMessage(QString("Error importing file \"%1\".").arg(filename));
+			if(!track.Import(filename.toStdString(), g_assume_dt))
+			{
+				SetStatusMessage(QString("Error importing file \"%1\".").arg(filename));
+				return false;
+			}
+		}
+		catch(const std::exception& ex)
+		{
+			SetStatusMessage(QString("Error importing file \"%1\": %2.").arg(filename).arg(ex.what()));
 			return false;
 		}
 
